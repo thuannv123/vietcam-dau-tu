@@ -1,0 +1,27 @@
+{
+  "name": "vietcam-dau-tu",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Website Việt Cam Đầu Tư (Vercel + Supabase)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node --env-file=.env.local scripts/dev-server.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "db:up": "docker start vietcam-dautu-pg || docker run -d --name vietcam-dautu-pg -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=vietcam_dautu -p 54330:5432 postgres:16-alpine",
+    "admin": "node --env-file=.env.local scripts/make-admin.mjs",
+    "test": "node --env-file=.env.local scripts/smoke-test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "bcryptjs": "^3.0.3",
+    "esbuild": "^0.24.0",
+    "lucide": "^0.460.0",
+    "postgres": "^3.4.11",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
