@@ -55,7 +55,7 @@ export function Header({ path, settings }: { path: string; settings: InvestSetti
         <ul className="topbar-links"><li className="tb-md">{c.hours}</li><li><a href={SHOP}>Mua gạo Việt Cam</a></li></ul>
       </div></div>
       <header className="site-header"><div className="header-inner">
-        <a className="brand" href={to('/')} aria-label="Việt Cam Đầu Tư, trang chủ"><BrandLockup size={30} /><span className="iv-badge">Đầu tư</span></a>
+        <a className="brand" href={to('/')} aria-label="Việt Cam Đầu Tư, trang chủ"><BrandLockup size={42} /><span className="iv-badge">Đầu tư</span></a>
         <Search />
         <div className="header-actions"><a className="btn btn-gold" href={to('/lien-he')}><Icon name="message-circle" size={17} /> <span>Liên hệ<span className="iv-wide"> đầu tư</span></span></a></div>
       </div></header>
@@ -134,7 +134,7 @@ export function Head({ kicker, title, more }: { kicker: string; title: string; m
 
 export const More = ({ href, children }: { href: string; children: any }) => <a className="iv-more" href={to(href)}>{children} <Icon name="arrow-right" size={17} /></a>;
 
-/** Dải đỏ cuối trang, cùng kiểu dải KOC của web gạo: lời mời + 4 bước hợp tác. */
+/** Dải màu cuối trang, cùng kiểu dải KOC của web gạo: lời mời + 4 bước hợp tác. */
 export function Cta({ title = 'Cùng Việt Cam đầu tư dài hạn', text = 'Để lại thông tin, người phụ trách sẽ gọi lại và giải thích từng dự án.' }: { title?: string; text?: string }) {
   return (
     <section className="container section"><div className="aff-band iv-band"><div className="inner">
