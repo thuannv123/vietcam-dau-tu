@@ -38,7 +38,7 @@ async function createInquiry(request, env) {
     cleanText(body.message, 2000) || null, now, now, now).run();
   await notify(env, {
     type: 'invest_lead', module: 'dau-tu', title: 'Nhà đầu tư mới để lại thông tin', body: name + (project ? ' · ' + project.title : ''),
-    link: '/admin/dau-tu?tab=leads', ref: id,
+    link: '/admin/nha-dau-tu', ref: id,
   });
   return json({ ok: true }, 201);
 }

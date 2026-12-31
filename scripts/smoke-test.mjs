@@ -128,6 +128,8 @@ try {
     const up = await call('tải ảnh lên', 'POST', '/admin/upload', undefined, { form: send('image/png', 'a.png') });
     const got = await fetch(BASE + up.url);
     check('ảnh mở được công khai', got.status === 200 && got.headers.get('content-type') === 'image/png');
+    const withImage = await call('giấy tờ: lưu kèm ảnh vừa tải lên', 'POST', '/admin/invest/docs', { title: 'Smoke ảnh ' + run, category: 'other', pages: [up.url], published: true });
+    if (withImage && withImage.id) await call('giấy tờ: xoá mục thử', 'DELETE', '/admin/invest/docs/' + withImage.id);
     await call('tải tệp không phải ảnh → 400', 'POST', '/admin/upload', undefined, { form: send('text/html', 'a.html'), expect: [400] });
   }
 

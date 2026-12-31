@@ -5,7 +5,7 @@
 //   SITE_URL                   tên miền chính, vd https://vietcam360.vn (dùng cho canonical, sitemap)
 //   SUPABASE_URL               https://<project>.supabase.co                                      [ảnh tải lên]
 //   SUPABASE_SERVICE_ROLE_KEY  khoá service role, CHỈ đặt ở server
-//   SUPABASE_STORAGE_BUCKET    tên bucket ảnh, mặc định "media"
+//   SUPABASE_STORAGE_BUCKET    tên bucket ảnh, mặc định "dautu-media"
 //   LOCAL_STORAGE_DIR          chạy máy không có Supabase: lưu ảnh vào thư mục này
 
 import path from 'node:path';
@@ -49,7 +49,7 @@ export function getEnv(source = process.env) {
     storage = new SupabaseBucket({
       url: source.SUPABASE_URL,
       serviceKey: source.SUPABASE_SERVICE_ROLE_KEY,
-      bucket: source.SUPABASE_STORAGE_BUCKET || 'media',
+      bucket: source.SUPABASE_STORAGE_BUCKET || 'dautu-media',
     });
   } else if (source.LOCAL_STORAGE_DIR) {
     storage = new FsBucket(path.resolve(source.LOCAL_STORAGE_DIR));

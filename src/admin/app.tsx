@@ -1,8 +1,9 @@
 // Ứng dụng quản trị (/admin) — tách khỏi website: HTML riêng (admin.html), phiên đăng
 // nhập riêng, trang đăng nhập riêng.
 //   /admin/login?next=…   → trang đăng nhập
-//   /admin                → nội dung website
-//   /admin/<phân-hệ>      → nhan-vien, phan-quyen, nhat-ky
+//   /admin                → tổng quan
+//   /admin/<mục>          → nha-dau-tu, du-an, giay-to, doi-tac, tin-tuc, noi-dung-trang, nhan-vien, phan-quyen, nhat-ky
+//   ?them=1 mở form thêm mới, ?sua=<id> mở form sửa
 
 import { LoadingRow } from '../components/loading-row.tsx';
 import { Toasts } from '../components/toasts.tsx';
@@ -59,7 +60,7 @@ export function AdminApp() {
   else if (isLogin) content = authorized ? <LoadingRow text="Đang mở trang quản trị…" /> : <AdminLogin next={route.query.next} />;
   else if (!authorized) content = <LoadingRow text="Đang chuyển tới trang đăng nhập…" />;
   else {
-    const moduleKey = route.path.split('/')[2] || 'dau-tu';
+    const moduleKey = route.path.split('/')[2] || 'tong-quan';
     content = (
       <ErrorBoundary key={route.href + ':' + version}>
         <AdminShell moduleKey={moduleKey} query={route.query} user={session.user} />

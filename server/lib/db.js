@@ -201,6 +201,10 @@ export async function migrate(env) {
 }
 
 async function runMigrations(env) {
+  // Chốt an toàn: web gạo có bảng trùng tên (_migrations, app_users, roles…). Dán nhầm DATABASE_URL của web gạo thì dừng.
+  const shop = await env.DB.prepare("SELECT 1 AS x FROM pg_tables WHERE schemaname = current_schema() AND tablename = 'products'").first();
+  if (shop) throw new Error('DATABASE_URL đang trỏ vào dữ liệu của web gạo. Dùng tài khoản web_dautu, xem README.');
+
   await env.DB.exec(
     'CREATE TABLE IF NOT EXISTS _migrations (version INTEGER PRIMARY KEY, applied_at INTEGER NOT NULL)',
   );
@@ -222,6 +226,7 @@ async function runMigrations(env) {
       .run();
   }
 
+  // Chỉ xét schema của website này (current_schema): dùng chung project với web gạo thì không chạm bảng của web gạo.
   // Supabase mở mọi bảng trong schema public qua REST API (khoá publishable là công khai).
   // Bật Row Level Security không kèm policy = chặn toàn bộ truy cập qua REST; server vẫn đọc/ghi
   // bình thường vì kết nối bằng role chủ bảng (bỏ qua RLS). Chạy mỗi lần khởi động: chỉ một câu,
@@ -229,8 +234,8 @@ async function runMigrations(env) {
   await env.DB.exec(`DO $$
     DECLARE t record;
     BEGIN
-      FOR t IN SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND NOT rowsecurity LOOP
-        EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t.tablename);
+      FOR t IN SELECT tablename FROM pg_tables WHERE schemaname = current_schema() AND NOT rowsecurity LOOP
+        EXECUTE format('ALTER TABLE %I.%I ENABLE ROW LEVEL SECURITY', current_schema(), t.tablename);
       END LOOP;
     END $$`);
 }

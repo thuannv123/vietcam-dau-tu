@@ -426,12 +426,14 @@ export function VisibilitySwitch({
   onChange,
   id,
   label,
+  text,
 }: {
   checked: boolean;
   busy?: boolean;
   onChange: (next: boolean) => void;
   id?: string;
   label?: string;
+  text?: string;
 }) {
   return (
     <button
@@ -447,7 +449,7 @@ export function VisibilitySwitch({
       <span className="vis-track">
         <span className="vis-thumb" />
       </span>
-      <span className="vis-text">{checked ? 'Đang hiển thị' : 'Đã ẩn'}</span>
+      <span className="vis-text">{text || (checked ? 'Đang hiển thị' : 'Đã ẩn')}</span>
     </button>
   );
 }

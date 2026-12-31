@@ -18,7 +18,7 @@ const parseList = (text) => {
 function cleanImage(value) {
   const src = cleanText(value, 300);
   if (!src) return '';
-  if (/^\/api\/media\/[a-z]+\/[a-z0-9-]+\.[a-z0-9]+$/i.test(src)) return src;
+  if (/^\/api\/media\/[a-z-]+\/[a-z0-9-]+\.[a-z0-9]+$/i.test(src)) return src;
   return /^\/images\/(?:[\w-]+\/)*[\w-]+\.(jpe?g|png|webp|svg)$/i.test(src) ? src : null;
 }
 

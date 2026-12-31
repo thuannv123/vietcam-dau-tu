@@ -19,20 +19,36 @@ import type { PublicUser } from '../types/index.ts';
 
 interface ModuleDef {
   key: string;
+  /** Khoá quyền (server/lib/roles.js). Các mục nội dung website dùng chung quyền 'dau-tu'. */
+  perm: string;
   label: string;
   icon: string;
   group: string;
-  render: (query: Record<string, string>) => any;
+  render: (query: Record<string, string>, onFresh: (count: number) => void) => any;
 }
 
+const site = (key: string, section: string, label: string, icon: string, group: string): ModuleDef => ({
+  key, perm: 'dau-tu', label, icon, group, render: (query, onFresh) => <InvestModule section={section} query={query} onFresh={onFresh} />,
+});
+
 const MODULES: ModuleDef[] = [
-  { key: 'dau-tu', label: 'Nội dung website', icon: 'building-2', group: 'Website', render: (query) => <InvestModule initialTab={query.tab || ''} /> },
-  { key: 'nhan-vien', label: 'Nhân viên', icon: 'users-round', group: 'Hệ thống', render: () => <StaffModule /> },
-  { key: 'phan-quyen', label: 'Vai trò & phân quyền', icon: 'key-round', group: 'Hệ thống', render: () => <RolesModule /> },
-  { key: 'nhat-ky', label: 'Nhật ký thao tác', icon: 'scroll-text', group: 'Hệ thống', render: () => <AuditModule /> },
+  site('tong-quan', 'home', 'Tổng quan', 'layout-dashboard', 'Quản lý'),
+  site('nha-dau-tu', 'leads', 'Nhà đầu tư quan tâm', 'inbox', 'Quản lý'),
+  site('du-an', 'projects', 'Dự án', 'building-2', 'Nội dung website'),
+  site('giay-to', 'docs', 'Giấy tờ', 'file-check', 'Nội dung website'),
+  site('doi-tac', 'partners', 'Đối tác', 'handshake', 'Nội dung website'),
+  site('tin-tuc', 'news', 'Tin tức', 'newspaper', 'Nội dung website'),
+  site('noi-dung-trang', 'settings', 'Trang chủ & liên hệ', 'panels-top-left', 'Nội dung website'),
+  { key: 'nhan-vien', perm: 'nhan-vien', label: 'Nhân viên', icon: 'users-round', group: 'Hệ thống', render: () => <StaffModule /> },
+  { key: 'phan-quyen', perm: 'phan-quyen', label: 'Vai trò & phân quyền', icon: 'key-round', group: 'Hệ thống', render: () => <RolesModule /> },
+  { key: 'nhat-ky', perm: 'nhat-ky', label: 'Nhật ký thao tác', icon: 'scroll-text', group: 'Hệ thống', render: () => <AuditModule /> },
 ];
-const HOME_KEY = 'dau-tu';
-const GROUPS = ['Website', 'Hệ thống'];
+const HOME_KEY = 'tong-quan';
+const GROUPS = ['Quản lý', 'Nội dung website', 'Hệ thống'];
+const TAB_KEYS = ['tong-quan', 'du-an', 'giay-to'];
+
+/** Số nhà đầu tư mới, giữ qua các lần đổi mục (khung được dựng lại mỗi lần điều hướng). */
+let freshLeads = 0;
 
 export function moduleHref(key: string): string {
   return key === HOME_KEY ? '/admin' : '/admin/' + key;
@@ -74,16 +90,19 @@ function labelTableCells(root: HTMLElement) {
 
 export function AdminShell({ moduleKey, query, user }: ShellProps) {
   // Chỉ hiện phân hệ mà chức vụ được xem. Mở thẳng link của phân hệ không có quyền → báo rõ.
-  const visible = MODULES.filter((module) => canRead(module.key));
+  const visible = MODULES.filter((module) => canRead(module.perm));
   const requestedKey = isModuleKey(moduleKey) ? moduleKey : HOME_KEY;
-  const allowed = canRead(requestedKey);
-  const current = (allowed ? MODULES.find((module) => module.key === requestedKey) : null) || visible[0] || MODULES[0];
+  const requested = MODULES.find((module) => module.key === requestedKey) as ModuleDef;
+  const allowed = canRead(requested.perm);
+  const current = allowed ? requested : visible[0] || MODULES[0];
   const currentKey = current.key;
-  const readOnly = allowed && permissionOf(currentKey) === 'r';
+  const readOnly = allowed && permissionOf(current.perm) === 'r';
   const roleLabel = getSession().roleLabel || '';
   const navRef = React.useRef<HTMLDivElement | null>(null);
   const bodyRef = React.useRef<HTMLDivElement | null>(null);
   const [menuOpen, setMenuOpen] = React.useState(false);
+  const [fresh, setFresh] = React.useState(freshLeads);
+  const onFresh = (count: number) => { freshLeads = count; setFresh(count); };
 
   // Ngăn kéo menu (điện thoại): đóng khi đổi phân hệ, bấm Esc; khoá cuộn trang phía sau khi đang mở.
   React.useEffect(() => { setMenuOpen(false); }, [currentKey]);
@@ -107,7 +126,8 @@ export function AdminShell({ moduleKey, query, user }: ShellProps) {
     return () => { observer.disconnect(); if (frame) cancelAnimationFrame(frame); };
   }, [currentKey]);
 
-  const tabs = visible.slice(0, 3);
+  const main = visible.filter((module) => TAB_KEYS.includes(module.key));
+  const tabs = main.length ? main : visible.slice(0, 3);
   const tabActive = tabs.some((module) => module.key === currentKey);
 
   // Khôi phục vị trí cuộn menu, rồi chỉ cuộn thêm nếu mục đang chọn bị khuất.
@@ -159,8 +179,9 @@ export function AdminShell({ moduleKey, query, user }: ShellProps) {
                       href={moduleHref(module.key)}
                       className={module.key === currentKey ? 'active' : undefined}
                     >
-                      <Icon name={module.icon} size={15} />
-                      {module.label}
+                      <Icon name={module.icon} size={17} />
+                      <span>{module.label}</span>
+                      {module.key === 'nha-dau-tu' && fresh ? <em className="adm-nav-badge" title={fresh + ' người mới, chưa liên hệ'}>{fresh}</em> : null}
                     </a>
                   ))}
                 </nav>
@@ -197,7 +218,7 @@ export function AdminShell({ moduleKey, query, user }: ShellProps) {
             <div>
             <h1>{current.label}</h1>
             <div className="crumb">
-              {'Quản trị · ' + current.group + ' · ' + (user ? user.email : 'quản trị viên') + (roleLabel ? ' (' + roleLabel + ')' : '')}
+              {current.group}
             </div>
             </div>
           </div>
@@ -228,7 +249,7 @@ export function AdminShell({ moduleKey, query, user }: ShellProps) {
           {!visible.length ? (
             <p>Tài khoản chưa được cấp quyền nào. Vui lòng liên hệ quản trị viên.</p>
           ) : (
-            current.render(query)
+            current.render(query, onFresh)
           )}
         </div>
       </div>

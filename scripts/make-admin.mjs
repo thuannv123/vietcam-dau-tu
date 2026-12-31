@@ -14,6 +14,8 @@ if (!process.env.DATABASE_URL) { console.error('Thiếu DATABASE_URL'); process.
 
 const sql = postgres(process.env.DATABASE_URL, { prepare: false, onnotice: () => {} });
 try {
+  const [shop] = await sql`SELECT 1 FROM pg_tables WHERE schemaname = current_schema() AND tablename = 'products'`;
+  if (shop) throw new Error('DATABASE_URL đang trỏ vào dữ liệu của web gạo. Dùng tài khoản web_dautu, xem README.');
   const password = randomToken(12);
   const hash = await hashPassword(password);
   const now = Math.floor(Date.now() / 1000);
