@@ -3,7 +3,7 @@
 
 import { json, bad, cleanText, checkRateLimit, clientIp } from '../lib/http.js';
 import {
-  verifyPassword, currentUser, createSession, rotateRefresh,
+  verifyPassword, hashPassword, passwordProblem, currentUser, createSession, rotateRefresh,
   revokeSession, revokeUserSessions, sessionFromRefresh, refreshCookie, clearRefreshCookie, readCookie, csrfOk,
   authConfig, COOKIE_NAMES,
 } from '../lib/auth.js';
@@ -185,6 +185,31 @@ async function me(request, env) {
   });
 }
 
+/** Tự đổi mật khẩu: cần mật khẩu hiện tại. Giữ phiên này, thu hồi mọi phiên khác. */
+async function changePassword(request, env, user) {
+  const body = await readJson(request);
+  if (!body) return bad('Dữ liệu không hợp lệ');
+  if (!(await checkRateLimit(request, 'change-password:' + user.id, 10, 900))) {
+    return bad('Bạn thử quá nhiều lần, vui lòng quay lại sau ít phút', 429);
+  }
+  const next = String(body.next || '');
+  const row = await env.DB.prepare('SELECT password_hash FROM app_users WHERE id = ?').bind(user.id).first();
+  const actor = { id: user.id, email: user.email, role: user.role };
+  // 400 chứ không 401: 401 làm trình duyệt tưởng hết phiên.
+  if (!row || !(await verifyPassword(String(body.current || ''), row.password_hash))) {
+    await writeAudit(env, request, { actor, module: 'auth', action: 'Đổi mật khẩu', summary: 'Đổi mật khẩu thất bại: sai mật khẩu hiện tại', status: 400 });
+    return bad('Mật khẩu hiện tại không đúng');
+  }
+  const problem = passwordProblem(next);
+  if (problem) return bad(problem);
+  if (next === String(body.current)) return bad('Mật khẩu mới phải khác mật khẩu hiện tại');
+  await env.DB.prepare('UPDATE app_users SET password_hash = ?, failed_logins = 0, locked_until = 0 WHERE id = ?')
+    .bind(await hashPassword(next), user.id).run();
+  const revoked = await revokeUserSessions(env, user.id, 'password_change', user.session_id);
+  await writeAudit(env, request, { actor, module: 'auth', action: 'Đổi mật khẩu', summary: 'Tự đổi mật khẩu' });
+  return json({ ok: true, revoked }, 200, { 'Cache-Control': 'no-store' });
+}
+
 async function listMySessions(request, env, user) {
   const { results } = await env.DB.prepare(
     `SELECT id, audience, created_at, last_used_at, expires_at, ip, user_agent FROM user_sessions
@@ -213,6 +238,11 @@ export async function handle(request, env, segments) {
   if (action === 'refresh' && method === 'POST') return refresh(request, env);
   if (action === 'logout' && method === 'POST') return logout(request, env);
   if (action === 'me' && method === 'GET') return me(request, env);
+
+  if (action === 'change-password' && method === 'POST') {
+    const user = await currentUser(request, env);
+    return user ? changePassword(request, env, user) : bad('Vui lòng đăng nhập để tiếp tục', 401);
+  }
 
   if (action === 'sessions') {
     const user = await currentUser(request, env);

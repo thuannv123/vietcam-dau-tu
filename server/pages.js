@@ -20,6 +20,7 @@ const PAGES = {
   '/gioi-thieu': ['Giới thiệu', 'Lĩnh vực hoạt động, chuỗi lúa gạo và thông tin pháp nhân của Việt Cam.'],
   '/giay-to': ['Giấy tờ', 'Giấy phép, xác nhận của đối tác và kết quả kiểm nghiệm của Việt Cam, đăng nguyên bản scan.'],
   '/hop-tac': ['Hợp tác đầu tư', 'Bốn bước hợp tác đầu tư với Việt Cam, từ để lại thông tin đến ký hợp đồng.'],
+  '/chinh-sach-bao-mat': ['Chính sách bảo mật', 'Việt Cam dùng thông tin bạn để lại trên website Việt Cam Đầu Tư như thế nào.'],
   '/tim-kiem': ['Tìm kiếm', 'Tìm dự án, đối tác, giấy tờ và tin tức trên website Việt Cam Đầu Tư.'],
   '/lien-he': ['Liên hệ đầu tư', 'Để lại thông tin hoặc gọi trực tiếp để trao đổi đầu tư với Việt Cam.'],
 };

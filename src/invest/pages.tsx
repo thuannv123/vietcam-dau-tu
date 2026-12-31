@@ -3,7 +3,7 @@ import { Icon } from '../components/icon.tsx';
 import { BRAND, ZALO_HREF } from '../lib/brand.ts';
 import type { InvestNews, InvestProject } from '../services/invest.ts';
 import { useRoute } from '../lib/router.ts';
-import { CHAIN, FACTS, FAQ, FIELDS, MISSION, PHASE_TEXT, PHOTOS, REASONS, RICE, ROLES, SLIDES, STEPS, STORY, TIMELINE, VALUES, VISION, type Field } from './content.ts';
+import { CHAIN, FACTS, FAQ, FIELDS, MISSION, PHASE_TEXT, PHOTOS, PRIVACY, REASONS, RICE, ROLES, SLIDES, STEPS, STORY, TIMELINE, VALUES, VISION, type Field } from './content.ts';
 import { DocCard, DocList } from './docs.tsx';
 import { InquiryForm } from './inquiry-form.tsx';
 import { Cta, Head, More, NewsList, PageHead, ProgressLine, ProjectList, RichText, SHOP, Status, contactOf, dmy, to, type PageProps } from './parts.tsx';
@@ -347,6 +347,19 @@ export function PostPage({ post, site }: PageProps & { post: InvestNews }) {
   );
 }
 
+export function PrivacyPage({ site: { settings } }: PageProps) {
+  const c = contactOf(settings);
+  return (
+    <>
+      <PageHead title="Chính sách bảo mật" photo={PHOTOS.banVe}>Việt Cam dùng thông tin bạn để lại trên website này như thế nào.</PageHead>
+      <div className="container iv-post iv-rich">
+        {PRIVACY.map(([title, texts]) => <section key={title}><h2>{title}</h2>{texts.map((t) => <p key={t}>{t}</p>)}</section>)}
+        <section><h2>Liên hệ</h2><p>{BRAND.companyName}, {BRAND.companyAddress}.</p><p>Điện thoại <a href={c.tel}>{c.phone}</a>, email <a href={'mailto:' + c.email}>{c.email}</a>.</p></section>
+      </div>
+    </>
+  );
+}
+
 export function ContactPage({ site: { projects, settings } }: PageProps) {
   // Bấm từ trang dự án: ?du-an=<slug> để chọn sẵn dự án trong form.
   const slug = new URLSearchParams(location.search).get('du-an');
@@ -366,7 +379,7 @@ export function ContactPage({ site: { projects, settings } }: PageProps) {
             <li><Icon name="clock" size={20} /><div><span>Giờ làm việc</span>{c.hours}</div></li>
           </ul>
         </div>
-        <InquiryForm projects={projects} projectId={projectId} key={projectId} privacyHref={SHOP + '/chinh-sach-bao-mat'} />
+        <InquiryForm projects={projects} projectId={projectId} key={projectId} privacyHref={to('/chinh-sach-bao-mat')} />
       </div>
     </>
   );

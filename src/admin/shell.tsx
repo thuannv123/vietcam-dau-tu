@@ -8,6 +8,7 @@ import { UserAvatar } from '../components/avatar.tsx';
 import { logout } from '../features/auth/store.ts';
 import { BRAND } from '../lib/brand.ts';
 import { navigate } from '../lib/router.ts';
+import { ChangePassword } from './change-password.tsx';
 import { NotificationBell } from './notifications.tsx';
 import { AuditModule } from '../features/admin/audit.tsx';
 import { InvestModule } from '../features/admin/invest.tsx';
@@ -101,6 +102,7 @@ export function AdminShell({ moduleKey, query, user }: ShellProps) {
   const navRef = React.useRef<HTMLDivElement | null>(null);
   const bodyRef = React.useRef<HTMLDivElement | null>(null);
   const [menuOpen, setMenuOpen] = React.useState(false);
+  const [passwordOpen, setPasswordOpen] = React.useState(false);
   const [fresh, setFresh] = React.useState(freshLeads);
   const onFresh = (count: number) => { freshLeads = count; setFresh(count); };
 
@@ -194,6 +196,9 @@ export function AdminShell({ moduleKey, query, user }: ShellProps) {
           <a href="/" target="_blank" rel="noopener">
             <Icon name="external-link" size={15} /> Xem website
           </a>
+          <button type="button" id="admin-password" onClick={() => { setMenuOpen(false); setPasswordOpen(true); }}>
+            <Icon name="key-round" size={15} /> Đổi mật khẩu
+          </button>
           <button type="button" id="admin-logout" onClick={onLogout}>
             <Icon name="log-out" size={15} /> Đăng xuất
           </button>
@@ -253,6 +258,7 @@ export function AdminShell({ moduleKey, query, user }: ShellProps) {
           )}
         </div>
       </div>
+      {passwordOpen ? <ChangePassword onClose={() => setPasswordOpen(false)} /> : null}
       {tabs.length ? (
         <nav className="adm-tabbar" aria-label="Mục chính">
           {tabs.map((module) => (

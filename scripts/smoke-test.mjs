@@ -106,6 +106,22 @@ try {
   await call('nhân viên chỉ xem: không sửa được', 'POST', '/admin/invest/projects', {}, { expect: [403] });
   await call('nhân viên chỉ xem: không tải ảnh được', 'POST', '/admin/upload', {}, { expect: [403] });
   await call('nhân viên chỉ xem: không vào được Nhân viên', 'GET', '/admin/staff', undefined, { expect: [403] });
+  {
+    const email = hired.staff.email;
+    const next = 'smoke-moi-456';
+    const other = (await rawAuth('/auth/login', { body: { email, password: hired.password } })).data.accessToken;
+    await call('đổi mật khẩu: chưa đăng nhập → 401', 'POST', '/auth/change-password', { current: hired.password, next }, { auth: false, expect: [401] });
+    await call('đổi mật khẩu: sai mật khẩu hiện tại → 400', 'POST', '/auth/change-password', { current: 'sai', next }, { expect: [400] });
+    await call('đổi mật khẩu: mật khẩu mới quá ngắn → 400', 'POST', '/auth/change-password', { current: hired.password, next: '123' }, { expect: [400] });
+    await call('đổi mật khẩu', 'POST', '/auth/change-password', { current: hired.password, next });
+    await call('đổi mật khẩu: phiên hiện tại vẫn dùng được', 'GET', '/admin/invest');
+    const mine = token;
+    token = other;
+    await call('đổi mật khẩu: thiết bị khác bị đăng xuất', 'GET', '/admin/invest', undefined, { expect: [401] });
+    token = mine;
+    check('đổi mật khẩu: mật khẩu cũ hết dùng được', (await rawAuth('/auth/login', { body: { email, password: hired.password } })).status === 401);
+    check('đổi mật khẩu: đăng nhập bằng mật khẩu mới', (await rawAuth('/auth/login', { body: { email, password: next } })).status === 200);
+  }
   const staffToken = token;
   token = bossToken;
   const audit = await call('nhật ký thao tác', 'GET', '/admin/audit?q=' + encodeURIComponent('Bị từ chối'));
@@ -163,7 +179,7 @@ try {
     check('đầu tư: dự án đã đăng hiện đủ thông số', shown && shown.progress === 40 && shown.facts[0].value === '1 ha');
     const page = await fetch(BASE + '/du-an/' + shown.slug);
     check('đầu tư: trang dự án dựng sẵn tiêu đề', page.status === 200 && (await page.text()).includes('<title>' + T));
-    for (const [path, name] of [['du-an', 'Dự án'], ['doi-tac', 'Đối tác'], ['gioi-thieu', 'Giới thiệu'], ['giay-to', 'Giấy tờ'], ['hop-tac', 'Hợp tác đầu tư'], ['linh-vuc', 'Lĩnh vực hoạt động'], ['linh-vuc/nong-nghiep', 'Nông nghiệp'], ['linh-vuc/cong-nghiep', 'Bất động sản, công nghiệp'], ['linh-vuc/thuong-mai', 'Thương mại, xuất nhập khẩu'], ['tin-tuc', 'Tin tức'], ['lien-he', 'Liên hệ đầu tư'], ['tim-kiem?q=gao', 'Tìm kiếm']]) {
+    for (const [path, name] of [['du-an', 'Dự án'], ['doi-tac', 'Đối tác'], ['gioi-thieu', 'Giới thiệu'], ['giay-to', 'Giấy tờ'], ['hop-tac', 'Hợp tác đầu tư'], ['linh-vuc', 'Lĩnh vực hoạt động'], ['linh-vuc/nong-nghiep', 'Nông nghiệp'], ['linh-vuc/cong-nghiep', 'Bất động sản, công nghiệp'], ['linh-vuc/thuong-mai', 'Thương mại, xuất nhập khẩu'], ['tin-tuc', 'Tin tức'], ['lien-he', 'Liên hệ đầu tư'], ['chinh-sach-bao-mat', 'Chính sách bảo mật'], ['tim-kiem?q=gao', 'Tìm kiếm']]) {
       const res = await fetch(BASE + '/' + path);
       check('đầu tư: trang ' + name, res.status === 200 && (await res.text()).includes('<title>' + name + ' — Việt Cam Đầu Tư</title>'), String(res.status));
     }

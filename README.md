@@ -35,6 +35,8 @@ Dùng chung project Supabase với web gạo, mỗi web một ngăn. Tài khoả
 4. Mở website một lần để tạo bảng, rồi chạy `npm run admin` với `DATABASE_URL` ở bước 2.
 5. Vercel > Settings > Domains: thêm tên miền, tạo bản ghi DNS theo hướng dẫn, rồi đặt `SITE_URL`.
 
+Email báo nhà đầu tư mới: bật xác minh 2 bước cho Gmail gửi đi, tạo mật khẩu ứng dụng ở myaccount.google.com/apppasswords, điền `SMTP_USER`, `SMTP_PASS`, `LEAD_NOTIFY_EMAIL` trên Vercel rồi Redeploy. Bỏ trống thì không gửi, thông tin vẫn vào /admin.
+
 Dán nhầm `DATABASE_URL` của web gạo thì website báo lỗi và dừng, không tạo bảng nào.
 
 `SUPABASE_SERVICE_ROLE_KEY` có quyền trên cả project (gồm dữ liệu web gạo), chỉ dùng để lưu ảnh. Chỉ đặt trong Vercel, không gửi cho ai, không đưa vào source.

@@ -102,7 +102,7 @@ export function Footer({ settings }: { settings: InvestSettings }) {
         </div>
       </div>
       <p className="iv-note">Website chỉ giới thiệu dự án, không phải lời chào bán chứng khoán hay cam kết lợi nhuận. Việt Cam không nhận tiền đầu tư qua website này. Ảnh thành phố, cảng, kho và công trường là ảnh minh hoạ, không phải ảnh dự án của Việt Cam.</p></div>
-      <div className="footer-bottom"><div className="container footer-bottom-inner"><span>© {new Date().getFullYear()} {BRAND.name}. {BRAND.slogan}.</span><span className="footer-legal"><a href={SHOP + '/dieu-khoan-su-dung'}>Điều khoản sử dụng</a><a href={SHOP + '/chinh-sach-bao-mat'}>Chính sách bảo mật</a></span></div></div>
+      <div className="footer-bottom"><div className="container footer-bottom-inner"><span>© {new Date().getFullYear()} {BRAND.name}. {BRAND.slogan}.</span><span className="footer-legal"><a href={SHOP + '/dieu-khoan-su-dung'}>Điều khoản sử dụng</a><a href={to('/chinh-sach-bao-mat')}>Chính sách bảo mật</a></span></div></div>
     </footer>
   );
 }

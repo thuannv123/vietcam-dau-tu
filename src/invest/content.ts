@@ -83,6 +83,16 @@ export const STEPS: [string, string][] = [
   ['Xem hồ sơ, khảo sát', 'Bạn xem tài liệu dự án theo thoả thuận và đi thực tế nếu cần.'],
   ['Thống nhất hợp đồng', 'Hình thức, số vốn, quyền và nghĩa vụ chỉ xác lập bằng hợp đồng ký với Việt Cam.'],
 ];
+/** Trang chính sách bảo mật: [tiêu đề, các đoạn]. Đổi cách lưu / gửi dữ liệu thì sửa ở đây. */
+export const PRIVACY: [string, string[]][] = [
+  ['Thông tin chúng tôi nhận', ['Khi bạn gửi form liên hệ: họ tên, số điện thoại, loại nhà đầu tư, dự án quan tâm; email, công ty và nội dung trao đổi nếu bạn điền. Chúng tôi lưu kèm thời điểm bạn đồng ý.', 'Form không hỏi giấy tờ tuỳ thân, tài khoản ngân hàng hay thông tin tài chính. Vui lòng không gửi các thông tin này qua form.']],
+  ['Mục đích sử dụng', ['Chỉ dùng để liên hệ lại và trao đổi về dự án, hợp tác mà bạn quan tâm. Việt Cam không bán thông tin của bạn.']],
+  ['Ai xem được', ['Nhân sự Việt Cam được cấp quyền. Thông tin không hiển thị công khai trên website.', 'Dữ liệu được lưu và xử lý bằng dịch vụ của Supabase (cơ sở dữ liệu), Vercel (máy chủ website) và Google (email báo cho người phụ trách). Máy chủ và cơ sở dữ liệu của website đặt tại Nhật Bản.']],
+  ['Thời gian lưu', ['Lưu trong thời gian hai bên còn trao đổi, hoặc đến khi bạn yêu cầu xoá.']],
+  ['Quyền của bạn', ['Bạn có thể yêu cầu xem, sửa, xoá thông tin hoặc rút lại sự đồng ý bằng cách gọi điện hay gửi email cho Việt Cam. Yêu cầu được xử lý trong 7 ngày làm việc.']],
+  ['Cookie và theo dõi', ['Các trang công khai của website không đặt cookie quảng cáo và không gắn công cụ theo dõi. Khi bạn bấm sang Zalo, Google Maps, trang bán gạo hay website đối tác, chính sách của trang đó được áp dụng.']],
+];
+
 export const FAQ: [string, string][] = [
   ['Tôi có thể chuyển tiền đầu tư qua website không?', 'Không. Website chỉ giới thiệu dự án và nhận thông tin liên hệ. Nếu có ai yêu cầu bạn chuyển tiền qua website này, hãy gọi ngay cho Việt Cam để kiểm tra.'],
   ['Việt Cam có cam kết lợi nhuận không?', 'Website không đưa ra cam kết lợi nhuận. Phương án tài chính của từng dự án được trao đổi trực tiếp và ghi trong hợp đồng.'],

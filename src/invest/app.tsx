@@ -5,13 +5,14 @@ import { useRoute } from '../lib/router.ts';
 import { fetchInvestSite, type InvestDoc, type InvestSite } from '../services/invest.ts';
 import { FIELDS } from './content.ts';
 import { DocViewer } from './docs.tsx';
-import { AboutPage, ContactPage, DocsPage, FieldPage, FieldsPage, Home, InvestPage, NewsPage, PartnersPage, PostPage, ProjectPage, ProjectsPage, SearchPage } from './pages.tsx';
+import { AboutPage, ContactPage, DocsPage, FieldPage, FieldsPage, Home, InvestPage, NewsPage, PartnersPage, PostPage, PrivacyPage, ProjectPage, ProjectsPage, SearchPage } from './pages.tsx';
 import { Footer, Header, contactOf, to, type PageProps } from './parts.tsx';
 
 
 const PAGES: Record<string, [string, (props: PageProps) => any]> = {
   '/': ['', Home], '/gioi-thieu': ['Giới thiệu', AboutPage], '/linh-vuc': ['Lĩnh vực hoạt động', FieldsPage], '/du-an': ['Dự án', ProjectsPage], '/doi-tac': ['Đối tác', PartnersPage],
   '/giay-to': ['Giấy tờ', DocsPage], '/hop-tac': ['Hợp tác đầu tư', InvestPage], '/tin-tuc': ['Tin tức', NewsPage], '/lien-he': ['Liên hệ đầu tư', ContactPage], '/tim-kiem': ['Tìm kiếm', SearchPage],
+  '/chinh-sach-bao-mat': ['Chính sách bảo mật', PrivacyPage],
 };
 
 /** Trang ứng với đường dẫn: [tên trang, nội dung]. null = không có trang này. */

@@ -7,6 +7,7 @@ import { cleanText } from './http.js';
 export const CATEGORIES = ['industrial', 'factory', 'agri', 'realestate', 'trade', 'other'];
 export const PHASES = ['planning', 'active', 'operating', 'done'];
 export const INVESTOR_TYPES = ['personal', 'company', 'fund', 'bank', 'other'];
+export const INVESTOR_TYPE_LABELS = { personal: 'Cá nhân', company: 'Doanh nghiệp', fund: 'Quỹ đầu tư', bank: 'Ngân hàng', other: 'Khác' };
 export const DOC_GROUPS = ['license', 'partner', 'quality', 'project', 'other'];
 export const LEAD_STATUSES = ['new', 'contacted', 'meeting', 'closed'];
 

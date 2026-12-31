@@ -6,6 +6,8 @@
 //   SUPABASE_URL               https://<project>.supabase.co                                      [ảnh tải lên]
 //   SUPABASE_SERVICE_ROLE_KEY  khoá service role, CHỈ đặt ở server
 //   SUPABASE_STORAGE_BUCKET    tên bucket ảnh, mặc định "dautu-media"
+//   SMTP_USER, SMTP_PASS       hộp thư gửi thông báo (Gmail: mật khẩu ứng dụng). SMTP_HOST, SMTP_PORT nếu không dùng Gmail
+//   LEAD_NOTIFY_EMAIL          nơi nhận email khi có nhà đầu tư mới, nhiều địa chỉ cách nhau bằng dấu phẩy
 //   LOCAL_STORAGE_DIR          chạy máy không có Supabase: lưu ảnh vào thư mục này
 
 import path from 'node:path';
@@ -65,6 +67,13 @@ export function getEnv(source = process.env) {
     APP_ID: source.APP_ID || 'vietcam-dau-tu',
     APP_SESSION_SECRET: source.APP_SESSION_SECRET,
     SITE_URL: String(source.SITE_URL || '').replace(/\/+$/, ''),
+    MAIL: {
+      host: source.SMTP_HOST || 'smtp.gmail.com',
+      port: Number(source.SMTP_PORT) || 465,
+      user: String(source.SMTP_USER || '').trim(),
+      pass: String(source.SMTP_PASS || '').replace(/\s+/g, ''), // Google hiện mật khẩu ứng dụng kèm dấu cách
+      to: String(source.LEAD_NOTIFY_EMAIL || '').trim(),
+    },
     _sql: sql,
   };
   return cached;

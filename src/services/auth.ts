@@ -8,6 +8,9 @@ export const fetchMe = (): Promise<MeResponse> => get<MeResponse>('/auth/me');
 export const login = (email: string, password: string): Promise<AuthResponse> =>
   post<AuthResponse>('/auth/login', { email, password });
 
+export const changePassword = (current: string, next: string) =>
+  post<{ ok: boolean; revoked: number }>('/auth/change-password', { current, next });
+
 /** Thu hồi phiên trên server và xoá refresh cookie (cần header chống CSRF). */
 export async function logout(token: string): Promise<void> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json', 'X-VC-CSRF': '1' };

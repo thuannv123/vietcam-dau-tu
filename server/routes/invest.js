@@ -4,6 +4,7 @@
 
 import { json, bad, checkRateLimit, cleanText, clientIp } from '../lib/http.js';
 import { notify } from '../lib/notify.js';
+import { mailNewLead } from '../lib/mailer.js';
 import { INVESTOR_TYPES, listPublic } from '../lib/invest.js';
 
 async function createInquiry(request, env) {
@@ -40,6 +41,9 @@ async function createInquiry(request, env) {
     type: 'invest_lead', module: 'dau-tu', title: 'Nhà đầu tư mới để lại thông tin', body: name + (project ? ' · ' + project.title : ''),
     link: '/admin/nha-dau-tu', ref: id,
   });
+  await mailNewLead(env, {
+    name, phone, email, type, company: cleanText(body.company, 160), message: cleanText(body.message, 2000), project: project ? project.title : '',
+  }, env.SITE_URL || new URL(request.url).origin);
   return json({ ok: true }, 201);
 }
 
