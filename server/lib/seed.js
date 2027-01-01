@@ -255,3 +255,35 @@ export const SEED = {
     }
   ]
 };
+
+/** Đối tác MIC Đông Sài Gòn, thêm sau khi website đã chạy (migration 3). */
+export const SEED_MIC = {
+  "partners": [
+    {
+      "id": "mic-dong-sai-gon",
+      "name": "Bảo hiểm MIC Đông Sài Gòn",
+      "field": "Bảo hiểm",
+      "role": "Đối tác chiến lược, hợp tác triển khai các sản phẩm bảo hiểm.",
+      "logo": "/images/doi-tac/mic.webp",
+      "link": "",
+      "published": 1,
+      "sort_order": 4
+    }
+  ],
+  "docs": [
+    {
+      "id": "mic-dong-sai-gon",
+      "title": "Đối tác chiến lược — Bảo hiểm MIC Đông Sài Gòn",
+      "kind": "Giấy chứng nhận",
+      "category": "partner",
+      "issuer": "Công ty Bảo hiểm MIC Đông Sài Gòn (Tổng Công ty Cổ phần Bảo hiểm Quân đội)",
+      "issued_on": "2026-11-01",
+      "summary": "Xác nhận Việt Cam là đối tác chiến lược, hợp tác triển khai các sản phẩm bảo hiểm của MIC Đông Sài Gòn: tài sản và cháy nổ bắt buộc, trách nhiệm, xây dựng và lắp đặt, máy móc thiết bị, tai nạn và sức khỏe, du lịch, vận chuyển hàng hóa, nhà tư nhân, ung thư.",
+      "pages": "[\"/images/chung-nhan/mic-1.jpg\"]",
+      "partner_id": "mic-dong-sai-gon",
+      "project_id": "",
+      "published": 1,
+      "sort_order": 3
+    }
+  ]
+};

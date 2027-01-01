@@ -42,7 +42,7 @@ export const TIMELINE: [string, string][] = [
   ['2011', 'Công ty Cổ phần Xuất nhập khẩu Đầu tư Thương mại Dịch vụ Việt Cam đăng ký lần đầu ngày 14/10/2011.'],
   ['2024', 'Được cấp giấy chứng nhận đủ điều kiện buôn bán phân bón số 88-24/GCN-BBP.'],
   ['2025', 'Nhà máy đối tác Công Thành Út Hạnh được cấp giấy chứng nhận đủ điều kiện an toàn thực phẩm, hiệu lực đến 19/05/2028.'],
-  ['2026', 'Được Bảo Minh Bến Nghé (30/11) và Mitsubishi Ô tô Trường Chinh (04/12) xác nhận là đối tác chiến lược.'],
+  ['2026', 'Được Bảo hiểm MIC Đông Sài Gòn (01/11), Bảo Minh Bến Nghé (30/11) và Mitsubishi Ô tô Trường Chinh (04/12) xác nhận là đối tác chiến lược.'],
 ];
 
 export const REASONS: [string, string, string, string, string][] = [

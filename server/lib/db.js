@@ -2,7 +2,7 @@
 // Đổi cấu trúc: THÊM một mục mới vào cuối MIGRATIONS, không sửa mục đã chạy trên production.
 import { ensurePlatformTables } from '../platform/services.js';
 import { CUSTOMER_ROLES, MODULE_KEYS, ROLE_LABELS, STAFF_ROLES, permissionsFor } from './roles.js';
-import { SEED } from './seed.js';
+import { SEED, SEED_MIC } from './seed.js';
 
 let _migratePromise = null;
 
@@ -12,6 +12,7 @@ const literal = (value) => (value === null || value === undefined ? 'NULL' : typ
 const MIGRATIONS = [
   { id: 1, sql: accountsSql() },
   { id: 2, sql: investSql() },
+  { id: 3, sql: seedSql(SEED_MIC) },
 ];
 
 function accountsSql() {
@@ -119,8 +120,12 @@ function accountsSql() {
       );`;
 }
 
+/** Nội dung có sẵn, mỗi dòng một câu INSERT. Đã có id đó thì giữ nguyên bản đang có. */
+function seedSql(seed) {
+  return Object.entries(seed).flatMap(([kind, items]) => items.map((item) => `INSERT INTO invest_${kind} (${Object.keys(item).join(', ')}, created_at, updated_at) VALUES (${Object.values(item).map(literal).join(', ')}, ${NOW}, ${NOW}) ON CONFLICT DO NOTHING;`)).join('\n');
+}
+
 function investSql() {
-  const rows = Object.entries(SEED).flatMap(([kind, items]) => items.map((item) => `INSERT INTO invest_${kind} (${Object.keys(item).join(', ')}, created_at, updated_at) VALUES (${Object.values(item).map(literal).join(', ')}, ${NOW}, ${NOW}) ON CONFLICT DO NOTHING;`));
   return `CREATE TABLE IF NOT EXISTS invest_projects (
         id TEXT PRIMARY KEY,
         slug TEXT NOT NULL UNIQUE,
@@ -186,7 +191,7 @@ function investSql() {
       );
       CREATE INDEX IF NOT EXISTS idx_invest_leads_created ON invest_leads(created_at DESC);
       CREATE TABLE IF NOT EXISTS invest_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_by TEXT, updated_at INTEGER NOT NULL);
-      ${rows.join('\n      ')}`;
+      ${seedSql(SEED)}`;
 }
 
 export async function migrate(env) {
