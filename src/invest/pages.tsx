@@ -62,8 +62,8 @@ export function Home({ site }: PageProps) {
         </div>
         <ul className="iv-facts card">{facts.map(([icon, title, text]) => <li key={title}><Icon name={icon} size={26} /><span><b>{title}</b><small>{text}</small></span></li>)}</ul>
       </div>
-      <section className="container section"><Head kicker="Lĩnh vực" title="Ba lĩnh vực Việt Cam đang phát triển" more={['/linh-vuc', 'Xem tất cả']} /><FieldCards /></section>
       <section className="container section"><Head kicker="Dự án" title="Dự án của Việt Cam" more={['/du-an', 'Tất cả dự án']} /><ProjectList projects={projects.slice(0, 3)} /></section>
+      <section className="container section"><Head kicker="Lĩnh vực" title="Ba lĩnh vực Việt Cam đang phát triển" more={['/linh-vuc', 'Xem tất cả']} /><FieldCards /></section>
       <section className="container section">
         <div className="iv-about card">
           <div className="iv-duo"><img src={PHOTOS.bong} alt="Bông lúa chín" loading="lazy" /><img src={PHOTOS.gao} alt="Hạt gạo trắng" loading="lazy" /></div>
