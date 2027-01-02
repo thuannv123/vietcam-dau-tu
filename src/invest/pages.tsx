@@ -108,7 +108,7 @@ export function SearchPage({ site, onDoc }: PageProps) {
 export function AboutPage({ site }: PageProps) {
   const rows = [
     ['Tên công ty', BRAND.companyName], ['Mã số thuế', BRAND.taxId], ['Đăng ký lần đầu', BRAND.taxIdIssuedDate], ['Nơi cấp', BRAND.taxIdIssuedBy],
-    ['Người đại diện', BRAND.legalRepresentatives.map((p) => p.name + ', ' + p.title).join('; ')], [BRAND.companyLabel, BRAND.companyAddress], [BRAND.officeLabel, BRAND.address],
+    ['Người đại diện', BRAND.legalRepresentatives.map((p) => p.name + ', ' + p.title).join('; ')], [BRAND.companyLabel, BRAND.companyAddress], [BRAND.officeLabel, BRAND.address], [BRAND.canThoLabel, BRAND.canThoAddress],
   ].filter((row) => row[1]);
   return (
     <>
@@ -376,6 +376,7 @@ export function ContactPage({ site: { projects, settings } }: PageProps) {
             {ZALO_HREF ? <li><Icon name="message-circle" size={20} /><div><span>Zalo</span><a href={ZALO_HREF} target="_blank" rel="noopener noreferrer">Nhắn Zalo</a></div></li> : null}
             <li><Icon name="mail" size={20} /><div><span>Email</span><a href={'mailto:' + c.email}>{c.email}</a></div></li>
             <li><Icon name="map-pin" size={20} /><div><span>{BRAND.officeLabel}</span><a href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(BRAND.address)} target="_blank" rel="noopener noreferrer">{BRAND.address}</a></div></li>
+            <li><Icon name="map-pin" size={20} /><div><span>{BRAND.canThoLabel}</span>{BRAND.canThoAddress}</div></li>
             <li><Icon name="clock" size={20} /><div><span>Giờ làm việc</span>{c.hours}</div></li>
           </ul>
         </div>

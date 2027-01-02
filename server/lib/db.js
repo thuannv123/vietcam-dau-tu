@@ -2,7 +2,7 @@
 // Đổi cấu trúc: THÊM một mục mới vào cuối MIGRATIONS, không sửa mục đã chạy trên production.
 import { ensurePlatformTables } from '../platform/services.js';
 import { CUSTOMER_ROLES, MODULE_KEYS, ROLE_LABELS, STAFF_ROLES, permissionsFor } from './roles.js';
-import { SEED, SEED_MIC } from './seed.js';
+import { SEED, SEED_CAN_THO, SEED_MIC } from './seed.js';
 
 let _migratePromise = null;
 
@@ -13,6 +13,7 @@ const MIGRATIONS = [
   { id: 1, sql: accountsSql() },
   { id: 2, sql: investSql() },
   { id: 3, sql: seedSql(SEED_MIC) },
+  { id: 4, sql: seedSql(SEED_CAN_THO) },
 ];
 
 function accountsSql() {

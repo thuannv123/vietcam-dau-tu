@@ -287,3 +287,23 @@ export const SEED_MIC = {
     }
   ]
 };
+
+/** Giấy đăng ký văn phòng đại diện Cần Thơ (migration 4). Bản scan đã che ngày sinh, số định danh và địa chỉ riêng. */
+export const SEED_CAN_THO = {
+  "docs": [
+    {
+      "id": "viet-cam-vpdd-can-tho",
+      "title": "Văn phòng đại diện Việt Cam tại Cần Thơ",
+      "kind": "Giấy chứng nhận đăng ký hoạt động văn phòng đại diện",
+      "category": "license",
+      "issuer": "Phòng Đăng ký kinh doanh, Sở Tài chính Thành phố Cần Thơ · Mã số 0311243171-007",
+      "issued_on": "2026-12-28",
+      "summary": "Chứng nhận đăng ký hoạt động Văn phòng đại diện Công ty CP XNK Đầu tư TM DV Việt Cam tại Cần Thơ, địa chỉ thửa đất số 109, tờ bản đồ số 10, đường Lê Hồng Phong, phường Thới An Đông, Thành phố Cần Thơ. Thông tin cá nhân của người đứng đầu đã được che.",
+      "pages": "[\"/images/chung-nhan/vietcam-vpdd-cantho-1.jpg\"]",
+      "partner_id": "",
+      "project_id": "",
+      "published": 1,
+      "sort_order": 1
+    }
+  ]
+};

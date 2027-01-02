@@ -90,6 +90,7 @@ export function Footer({ settings }: { settings: InvestSettings }) {
           <ul className="footer-contact">
             <li><Icon name="building-2" size={15} /><span><b>{BRAND.companyLabel}</b>{BRAND.companyAddress}</span></li>
             <li><Icon name="map-pin" size={15} /><span><b>{BRAND.officeLabel}</b>{BRAND.address}</span></li>
+            <li><Icon name="map-pin" size={15} /><span><b>{BRAND.canThoLabel}</b>{BRAND.canThoAddress}</span></li>
             <li><Icon name="receipt" size={15} /><span><b>Mã số thuế</b>{BRAND.taxId}</span></li>
           </ul>
         </div>
